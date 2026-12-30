@@ -209,12 +209,17 @@ $("png").addEventListener("click", () => {
   const cols = Number($("cols").value);
   const plan = places(cols);
   const sheet = document.createElement("canvas");
-  sheet.width = plan.width;
-  sheet.height = plan.height;
+  // "Small file" shrinks the sheet to about 4 million pixels. 0 = keep full size.
+  const limit = Number($("size").value);
+  const scale = limit ? Math.min(1, Math.sqrt(limit / (plan.width * plan.height))) : 1;
+  sheet.width = Math.round(plan.width * scale);
+  sheet.height = Math.round(plan.height * scale);
   const fail = () =>
     say("This sheet is too large for your browser. Choose fewer frames or use a desktop computer.");
   const ctx = sheet.getContext("2d");
   if (!ctx) return fail();
+  ctx.scale(sheet.width / plan.width, sheet.height / plan.height);
+  ctx.imageSmoothingQuality = "high";
   for (const [f, x, y, w, h] of plan.list) ctx.drawImage(f, x, y, w, h);
   // An oversized canvas can silently stay blank, so check the last pixel was drawn.
   if (ctx.getImageData(sheet.width - 1, sheet.height - 1, 1, 1).data[3] === 0) return fail();
@@ -232,10 +237,10 @@ $("png").addEventListener("click", () => {
       link.click();
       used = true;
       setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-      say("Download started.");
+      say(`Download started (${(blob.size / 1048576).toFixed(2)} MB).`);
     },
     `image/${format}`,
-    0.95,
+    limit ? 0.82 : 0.95,
   );
 });
 
