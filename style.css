@@ -50,3 +50,5 @@ dialog{background:var(--card);color:var(--ink);border:2px solid var(--line);bord
 #go+#reset{margin-left:auto}
 #clips .x{top:5px;right:5px;width:20px;height:20px;font-size:14px}
 #go+#reset{margin-left:auto}
+/* focus: red border only, no outer ring */
+select:focus,select:focus-visible,input:focus,input:focus-visible{outline:none;border-color:var(--acc)}
