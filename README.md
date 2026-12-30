@@ -44,3 +44,4 @@ Your old `jobs` folder is left as it is.
 **Remove (×) and Reset:** clear the video and frames from the page only. No file on your device is deleted.
 
 **Frames** is the total for all videos, split evenly.
+
