@@ -1,6 +1,6 @@
 "use strict";
 
-// ===== Light o Dark mode (tinatandaan sa browser mo) =====
+// ===== Light or Dark mode (remembered in your browser) =====
 const pref = (k) => {
   try {
     return localStorage.getItem("vra." + k);

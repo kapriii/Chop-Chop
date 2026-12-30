@@ -1,8 +1,8 @@
 "use strict";
 
-// ===== MGA GAMIT SA BUONG CODE
-// $('id') = kunin ang element sa index.html
-// clips = mga video mo, frames = mga nakuhang picture =====
+// ===== SHARED VALUES USED BY THE WHOLE FILE
+// $('id') = get an element from index.html
+// clips = your videos, frames = the captured pictures =====
 const $ = (id) => document.getElementById(id);
 const video = $("video");
 const MAX = 2;
@@ -18,7 +18,7 @@ const say = (text) => {
 };
 
 
-// ===== Maghintay hanggang handa ang video =====
+// ===== Wait until the video is ready =====
 function waitFor(event) {
   return new Promise((resolve, reject) => {
     const done = (error) => {
@@ -40,7 +40,7 @@ function waitFor(event) {
 }
 
 
-// ===== I-update ang buttons depende kung may video =====
+// ===== Update the buttons based on whether there is a video =====
 function refresh() {
   $("hint").hidden = clips.length > 0;
   $("browse").hidden = clips.length >= MAX;
@@ -50,7 +50,7 @@ function refresh() {
 }
 
 
-// ===== Burahin ang resulta sa screen (hindi ang file mo) =====
+// ===== Clear the result from the screen (your file is not touched) =====
 function clearResult() {
   frames = [];
   $("sheet").replaceChildren();
@@ -59,7 +59,7 @@ function clearResult() {
 }
 
 
-// ===== Pag pinindot ang × sa video =====
+// ===== When the × on a video is clicked =====
 function removeClip(clip) {
   if (busy) return;
   URL.revokeObjectURL(clip.url); // frees browser memory only; your file is not touched
@@ -70,7 +70,7 @@ function removeClip(clip) {
 }
 
 
-// ===== Pag nag-add ng video (hanggang 2) =====
+// ===== When videos are added (up to 2) =====
 function addFiles(list) {
   if (busy || !list.length) return;
   if (used) nextProject();
@@ -113,7 +113,7 @@ function addFiles(list) {
   refresh();
 }
 
-// ===== Browse button at drag and drop =====
+// ===== Browse button and drag and drop =====
 $("file").addEventListener("change", () => addFiles($("file").files));
 $("browse").addEventListener("click", () => $("file").click());
 for (const type of ["dragover", "dragleave", "drop"]) {
@@ -127,7 +127,7 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 for (const type of ["dragover", "drop"]) addEventListener(type, (e) => e.preventDefault());
 
 
-// ===== ANALYZE: kumuha ng frames, pantay ang pagitan ng oras =====
+// ===== ANALYZE: capture frames at evenly spaced times =====
 $("go").addEventListener("click", async () => {
   const total = Number($("count").value);
   const count = total / clips.length; // the total is shared between the videos
@@ -176,7 +176,7 @@ $("go").addEventListener("click", async () => {
 
 // Every frame gets the widest video's width, so two sizes still meet with no gaps.
 
-// ===== Kung saan ilalagay ang bawat frame (walang gap) =====
+// ===== Where each frame goes in the sheet (no gaps) =====
 function places(cols) {
   const width = Math.max(...frames.map((f) => f.width));
   let height = 0;
@@ -192,7 +192,7 @@ function places(cols) {
 }
 
 
-// ===== Preview ng contact sheet =====
+// ===== Contact sheet preview =====
 function layout() {
   const cols = Number($("cols").value);
   const { width, height } = places(cols);
@@ -204,7 +204,7 @@ function layout() {
 $("cols").addEventListener("change", layout);
 
 
-// ===== DOWNLOAD: pagdikitin ang frames sa isang picture =====
+// ===== DOWNLOAD: join the frames into one picture =====
 $("png").addEventListener("click", () => {
   const cols = Number($("cols").value);
   const plan = places(cols);
@@ -240,7 +240,7 @@ $("png").addEventListener("click", () => {
 });
 
 
-// ===== Lipat sa New analysis o Settings =====
+// ===== Switch between New analysis and Settings =====
 function show(view) {
   for (const v of ["new", "set"]) {
     $("v-" + v).hidden = v !== view;
@@ -257,7 +257,7 @@ $("theme").addEventListener("change", () => {
 });
 
 
-// ===== Susunod na project number, at Reset (Confirm / Cancel) =====
+// ===== Next project number, and Reset (Confirm / Cancel) =====
 function nextProject() {
   number++;
   used = false;

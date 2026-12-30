@@ -45,10 +45,10 @@ Your old `jobs` folder is left as it is.
 
 **Frames** is the total for all videos, split evenly.
 
-## Saan mag-e-edit
-| File | Laman |
+## Where to edit
+| File | Contents |
 |---|---|
-| `index.html` | Mga text at button |
-| `style.css` | Kulay, laki at ayos (may number bawat part) |
-| `app.js` | Pagkuha ng frames at download |
-| `theme.js` | Light at Dark mode |
+| `index.html` | Text and buttons |
+| `style.css` | Colors, sizes and layout (each part is numbered) |
+| `app.js` | Frame capture and download |
+| `theme.js` | Light and Dark mode |
