@@ -5,7 +5,7 @@
 // clips = your videos, frames = the captured pictures =====
 const $ = (id) => document.getElementById(id);
 const video = $("video");
-const MAX = 2;
+const MAX = Infinity; // no limit
 let clips = [],
   frames = [],
   busy = false,
@@ -70,7 +70,7 @@ function removeClip(clip) {
 }
 
 
-// ===== When videos are added (up to 2) =====
+// ===== When videos are added (any number) =====
 function addFiles(list) {
   if (busy || !list.length) return;
   if (used) nextProject();
@@ -130,7 +130,7 @@ for (const type of ["dragover", "drop"]) addEventListener(type, (e) => e.prevent
 // ===== ANALYZE: capture frames at evenly spaced times =====
 $("go").addEventListener("click", async () => {
   const total = Number($("count").value);
-  const count = total / clips.length; // the total is shared between the videos
+  const count = Math.ceil(total / clips.length); // frames per video, rounded up
   busy = true;
   $("go").disabled = $("browse").disabled = $("reset").disabled = true;
   clearResult();
@@ -158,7 +158,7 @@ $("go").addEventListener("click", async () => {
     }
     // Every row must be full. Videos of different sizes also cannot share a row.
     const same = frames.every((f) => f.width === frames[0].width && f.height === frames[0].height);
-    const per = same ? total : count;
+    const per = same ? frames.length : count;
     const options = [...Array(per).keys()].map((i) => i + 1).filter((c) => per % c === 0);
     $("cols").replaceChildren(...options.map((c) => new Option(c, c)));
     $("cols").value = Math.max(...options.filter((c) => c <= 4));
