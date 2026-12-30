@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chop Chop</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand">Chop Chop</div>
+  <p>Your creative video reference workspace.</p>
+  <nav>
+    <button id="n-new" aria-current="page"><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M4 1h1v3h3v1H5v3H4V5H1V4h3z"/></svg>New analysis</button>
+    <button id="n-set"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 1h4V0h2v1h2v1H6v1H4V2H0zM0 6h2V5h2v1h4v1H4v1H2V7H0z"/></svg>Settings</button>
+  </nav>
+</aside>
+<main>
+  <div id="v-new">
+    <section>
+      <h2>Choose a video</h2>
+      <div id="drop"><p id="hint">Drag up to 2 videos (MP4, MOV, MKV or WebM) here</p><div id="clips"></div><button id="browse">Browse file</button><input type="file" id="file" accept="video/*,.mkv" multiple></div>
+      <div class="row">
+        <label>Frames <select id="count"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>20</option><option>24</option></select></label>
+        <label>Name <input id="pname" maxlength="60"></label>
+      </div>
+      <div class="row"><button id="go" disabled>Analyze video</button><button id="reset" class="alt" disabled>Reset</button></div>
+      <p id="status" role="status"></p>
+      <video id="video" muted playsinline preload="auto"></video>
+    </section>
+    <section id="result" hidden>
+      <div class="row">
+        <label>Columns <select id="cols"></select></label>
+        <label>Format <select id="format"><option value="jpeg">JPG</option><option value="png">PNG</option></select></label>
+        <button id="png">Download picture</button>
+      </div>
+      <div id="sheet"></div>
+    </section>
+  </div>
+  <div id="v-set" hidden>
+    <h1>Settings</h1>
+    <section>
+      <h2>Appearance</h2>
+      <label>Theme <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </section>
+  </div>
+</main>
+<dialog id="ask"><p>Reset? This clears the video and frames from this page. Your files are not deleted.</p><button id="no" class="alt">Cancel</button> <button id="yes">Confirm</button></dialog>
+<script src="app.js"></script>
+</body>
+</html>
